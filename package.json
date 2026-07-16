@@ -15,11 +15,11 @@
     "email": "vlad@shelf.io",
     "url": "https://shelf.io"
   },
+  "main": "lib",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib",
-  "types": "lib/index.d.ts",
   "scripts": {
     "build": "rm -rf lib/ && yarn build:types && yarn build:code",
     "build:code": "babel src --out-dir lib --ignore '**/*.test.ts' --extensions '.ts' && find ./lib -name '*.test.d.ts' -delete",
@@ -50,6 +50,11 @@
   "jest": {
     "testEnvironment": "node"
   },
+  "resolutions": {
+    "**/@eslint/eslintrc/js-yaml": "4.2.0",
+    "**/@istanbuljs/load-nyc-config/js-yaml": "3.15.0",
+    "eslint/js-yaml": "4.2.0"
+  },
   "dependencies": {
     "@shelf/is-audio-filepath": "2.0.0",
     "del": "5.1.0",
@@ -77,5 +82,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "overrides": {
+    "js-yaml@3": "3.15.0",
+    "js-yaml@4": "4.2.0"
   }
 }
